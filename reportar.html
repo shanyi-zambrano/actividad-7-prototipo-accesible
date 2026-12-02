@@ -3,7 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
     <title>Reportar animal rescatado</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -11,167 +10,320 @@
     <style>
         body {
             background-color: #f1f7f2;
+            color: #212529;
         }
 
-        header {
-            background-color: #198754;
-            color: white;
-            padding: 35px 15px;
-            text-align: center;
-        }
-
-        footer {
+        header, footer {
             background-color: #198754;
             color: white;
             text-align: center;
-            padding: 18px;
-            margin-top: 40px;
         }
+
+        header { padding: 35px 15px; }
+        footer { padding: 18px; margin-top: 40px; }
 
         .card {
             border: none;
             border-radius: 12px;
+        }
+
+        a:focus-visible, button:focus-visible,
+        input:focus-visible, select:focus-visible,
+        textarea:focus-visible {
+            outline: 3px solid #ffbf00 !important;
+            outline-offset: 3px;
+            box-shadow: none !important;
+        }
+
+        .modo-oscuro {
+            background-color: #171717;
+            color: #f5f5f5;
+        }
+
+        .modo-oscuro .card {
+            background-color: #292929;
+            color: white;
+        }
+
+        .modo-oscuro .text-secondary {
+            color: #dddddd !important;
+        }
+
+        .modo-oscuro .form-control,
+        .modo-oscuro .form-select {
+            background-color: #383838;
+            color: white;
+            border-color: #aaa;
+        }
+
+        .modo-oscuro .form-check-label {
+            color: white;
+        }
+
+        .modo-oscuro .form-control::placeholder {
+            color: #ddd;
+        }
+
+        .modo-oscuro .form-text {
+            color: #ddd !important;
         }
     </style>
 </head>
 
 <body>
 
-    <header>
-        <h1>Sistema de Rescate y Adopción Animal</h1>
-        <p class="mb-0">Formulario para registrar nuevos casos de rescate</p>
-    </header>
+<header>
+    <h1>Sistema de Rescate y Adopción Animal</h1>
+    <p class="mb-0">Formulario para registrar nuevos casos de rescate</p>
+</header>
 
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-        <div class="container">
-            <a class="navbar-brand" href="index.html">Rescate Animal</a>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark"
+     aria-label="Menú principal">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">Rescate Animal</a>
 
-            <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse" data-bs-target="#menu">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+        <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#menu"
+            aria-controls="menu" aria-expanded="false"
+            aria-label="Abrir o cerrar menú">
+            <span class="navbar-toggler-icon"></span>
+        </button>
 
-            <div class="collapse navbar-collapse" id="menu">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="index.html">Inicio</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link active" href="reportar.html">Reportar animal</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="rescates.html">Lista de rescates</a>
-                    </li>
-                </ul>
-            </div>
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Inicio</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="reportar.html"
+                       aria-current="page">Reportar animal</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="rescates.html">Lista de rescates</a>
+                </li>
+            </ul>
         </div>
-    </nav>
+    </div>
+</nav>
 
-    <main class="container my-5">
+<main class="container my-5">
 
-        <div class="row justify-content-center">
-            <div class="col-lg-8">
+    <div class="d-flex justify-content-end mb-3">
+        <button type="button" class="btn btn-dark"
+            id="modo" aria-pressed="false">
+            Activar modo oscuro
+        </button>
+    </div>
 
-                <div class="card shadow-sm">
-                    <div class="card-body p-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
 
-                        <h2 class="text-success mb-3">
-                            Formulario de rescate
-                        </h2>
+            <section class="card shadow-sm">
+                <div class="card-body p-4">
 
-                        <p class="text-secondary">
-                            Complete los datos del animal encontrado.
-                        </p>
+                    <h2 class="text-success mb-3">
+                        Formulario de rescate
+                    </h2>
 
-                        <form action="#" method="post">
+                    <p class="text-secondary">
+                        Complete los datos del animal encontrado.
+                        Los campos marcados son obligatorios.
+                    </p>
 
-                            <div class="mb-3">
-                                <label for="nombre" class="form-label">
-                                    Nombre provisional del animal:
-                                </label>
-                                <input type="text" class="form-control"
-                                    id="nombre" name="nombre" required>
+                    <form id="formulario" novalidate>
+
+                        <div class="mb-3">
+                            <label for="nombre" class="form-label">
+                                Nombre provisional del animal:
+                                <span aria-hidden="true">*</span>
+                            </label>
+
+                            <input type="text" class="form-control"
+                                id="nombre" name="nombre"
+                                required minlength="2"
+                                aria-describedby="ayudaNombre errorNombre">
+
+                            <div id="ayudaNombre" class="form-text">
+                                Escriba un nombre o identificación para el animal.
                             </div>
 
-                            <div class="mb-3">
-                                <label for="categoria" class="form-label">
-                                    Categoría:
-                                </label>
+                            <div class="invalid-feedback" id="errorNombre">
+                                Escriba un nombre de al menos dos caracteres.
+                            </div>
+                        </div>
 
-                                <select class="form-select" id="categoria"
-                                    name="categoria" required>
-                                    <option value="">Seleccione una categoría</option>
-                                    <option value="perros">Perros</option>
-                                    <option value="gatos">Gatos</option>
-                                    <option value="fauna-silvestre">Fauna Silvestre</option>
-                                </select>
+                        <div class="mb-3">
+                            <label for="categoria" class="form-label">
+                                Categoría: <span aria-hidden="true">*</span>
+                            </label>
+
+                            <select class="form-select" id="categoria"
+                                name="categoria" required
+                                aria-describedby="errorCategoria">
+                                <option value="">Seleccione una categoría</option>
+                                <option value="perros">Perros</option>
+                                <option value="gatos">Gatos</option>
+                                <option value="fauna-silvestre">Fauna Silvestre</option>
+                            </select>
+
+                            <div class="invalid-feedback" id="errorCategoria">
+                                Seleccione una categoría.
+                            </div>
+                        </div>
+
+                        <fieldset class="mb-3">
+                            <legend class="form-label">
+                                Urgencia del rescate:
+                                <span aria-hidden="true">*</span>
+                            </legend>
+
+                            <div class="form-check">
+                                <input class="form-check-input"
+                                    type="radio" id="alta"
+                                    name="urgencia" value="Alta" required>
+                                <label class="form-check-label" for="alta">
+                                    Alta
+                                </label>
                             </div>
 
-                            <div class="mb-3">
-                                <label class="form-label">
-                                    Urgencia del rescate:
+                            <div class="form-check">
+                                <input class="form-check-input"
+                                    type="radio" id="media"
+                                    name="urgencia" value="Media">
+                                <label class="form-check-label" for="media">
+                                    Media
                                 </label>
-
-                                <div class="form-check">
-                                    <input class="form-check-input" type="radio"
-                                        id="alta" name="urgencia" value="Alta" required>
-                                    <label class="form-check-label" for="alta">
-                                        Alta
-                                    </label>
-                                </div>
-
-                                <div class="form-check">
-                                    <input class="form-check-input" type="radio"
-                                        id="media" name="urgencia" value="Media">
-                                    <label class="form-check-label" for="media">
-                                        Media
-                                    </label>
-                                </div>
-
-                                <div class="form-check">
-                                    <input class="form-check-input" type="radio"
-                                        id="baja" name="urgencia" value="Baja">
-                                    <label class="form-check-label" for="baja">
-                                        Baja
-                                    </label>
-                                </div>
                             </div>
 
-                            <div class="mb-3">
-                                <label for="descripcion" class="form-label">
-                                    Descripción del estado en que fue encontrado:
+                            <div class="form-check">
+                                <input class="form-check-input"
+                                    type="radio" id="baja"
+                                    name="urgencia" value="Baja">
+                                <label class="form-check-label" for="baja">
+                                    Baja
                                 </label>
-
-                                <textarea class="form-control"
-                                    id="descripcion" name="descripcion"
-                                    rows="5" required></textarea>
                             </div>
 
-                            <button type="submit" class="btn btn-success">
-                                Registrar rescate
-                            </button>
+                            <div class="text-danger small mt-1"
+                                id="errorUrgencia" role="alert"></div>
+                        </fieldset>
 
-                            <a href="rescates.html" class="btn btn-outline-secondary">
-                                Ver lista de rescates
-                            </a>
+                        <div class="mb-3">
+                            <label for="descripcion" class="form-label">
+                                Descripción del estado en que fue encontrado:
+                                <span aria-hidden="true">*</span>
+                            </label>
 
-                        </form>
+                            <textarea class="form-control"
+                                id="descripcion" name="descripcion"
+                                rows="5" required minlength="10"
+                                aria-describedby="ayudaDescripcion errorDescripcion"></textarea>
 
-                    </div>
+                            <div id="ayudaDescripcion" class="form-text">
+                                Explique brevemente cómo encontró al animal.
+                            </div>
+
+                            <div class="invalid-feedback" id="errorDescripcion">
+                                Escriba una descripción de al menos diez caracteres.
+                            </div>
+                        </div>
+
+                        <div id="mensaje" class="mb-3"
+                            role="status" aria-live="polite"></div>
+
+                        <button type="submit" class="btn btn-success">
+                            Registrar rescate
+                        </button>
+
+                        <a href="rescates.html"
+                            class="btn btn-outline-success">
+                            Ver lista de rescates
+                        </a>
+
+                    </form>
+
                 </div>
+            </section>
 
-            </div>
         </div>
+    </div>
 
-    </main>
+</main>
 
-    <footer>
-        <p class="mb-0">
-            Sistema de Rescate y Adopción Animal - 2026
-        </p>
-    </footer>
+<footer>
+    <p class="mb-0">
+        Sistema de Rescate y Adopción Animal - 2026
+    </p>
+</footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    const botonModo = document.getElementById("modo");
+
+    botonModo.addEventListener("click", function () {
+        document.body.classList.toggle("modo-oscuro");
+
+        const oscuro = document.body.classList.contains("modo-oscuro");
+
+        botonModo.textContent = oscuro
+            ? "Activar modo claro"
+            : "Activar modo oscuro";
+
+        botonModo.setAttribute("aria-pressed", oscuro);
+    });
+
+    const formulario = document.getElementById("formulario");
+    const mensaje = document.getElementById("mensaje");
+
+    formulario.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const nombre = document.getElementById("nombre");
+        const categoria = document.getElementById("categoria");
+        const descripcion = document.getElementById("descripcion");
+        const urgencia = document.querySelector(
+            'input[name="urgencia"]:checked'
+        );
+
+        nombre.value = nombre.value.trim();
+        descripcion.value = descripcion.value.trim();
+
+        document.getElementById("errorUrgencia").textContent = "";
+
+        if (!urgencia) {
+            document.getElementById("errorUrgencia").textContent =
+                "Seleccione el nivel de urgencia del rescate.";
+        }
+
+        formulario.classList.add("was-validated");
+
+        if (!formulario.checkValidity() || !urgencia) {
+            mensaje.className = "text-danger mb-3";
+            mensaje.textContent =
+                "Revise el formulario. Hay datos obligatorios que faltan o son incorrectos.";
+
+            if (!nombre.checkValidity()) {
+                nombre.focus();
+            } else if (!categoria.checkValidity()) {
+                categoria.focus();
+            } else if (!urgencia) {
+                document.getElementById("alta").focus();
+            } else {
+                descripcion.focus();
+            }
+
+            return;
+        }
+
+        mensaje.className = "text-success mb-3";
+        mensaje.textContent =
+            "¡Formulario completado correctamente! Esta es una demostración; los datos no se guardan en una base de datos.";
+
+        formulario.reset();
+        formulario.classList.remove("was-validated");
+    });
+</script>
 
 </body>
 </html>
