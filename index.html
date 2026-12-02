@@ -3,20 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Sistema de Rescate y Adopción Animal</title>
+    <title>Inicio - Sistema de Rescate y Adopción Animal</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <style>
         body {
             background-color: #f1f7f2;
+            color: #212529;
         }
 
-        header {
-            background-color: #198754;
+        header, footer {
+            background-color: #146c43;
             color: white;
-            padding: 40px 15px;
             text-align: center;
+            padding: 30px 15px;
         }
 
         .card {
@@ -24,12 +25,28 @@
             border-radius: 12px;
         }
 
-        footer {
-            background-color: #198754;
+        a:focus-visible, button:focus-visible {
+            outline: 3px solid #ffbf47;
+            outline-offset: 3px;
+        }
+
+        body.modo-oscuro {
+            background-color: #171717;
+            color: #ffffff;
+        }
+
+        .modo-oscuro .card {
+            background-color: #292929;
             color: white;
-            text-align: center;
-            padding: 18px;
-            margin-top: 40px;
+        }
+
+        .modo-oscuro .text-success {
+            color: #8ee5b0 !important;
+        }
+
+        .modo-oscuro .btn-outline-success {
+            color: #8ee5b0;
+            border-color: #8ee5b0;
         }
     </style>
 </head>
@@ -41,38 +58,77 @@
         <p class="mb-0">Protección, cuidado y adopción de animales</p>
     </header>
 
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark"
+         aria-label="Menú principal">
         <div class="container">
             <a class="navbar-brand" href="index.html">Rescate Animal</a>
+
             <div class="navbar-nav ms-auto">
-                <a class="nav-link active" href="index.html">Inicio</a>
+                <a class="nav-link active" aria-current="page" href="index.html">Inicio</a>
                 <a class="nav-link" href="reportar.html">Reportar animal</a>
                 <a class="nav-link" href="rescates.html">Lista de rescates</a>
             </div>
         </div>
     </nav>
 
+    <div class="container mt-3 text-end">
+        <button id="modo" class="btn btn-dark"
+                type="button" aria-pressed="false">
+            Activar modo oscuro
+        </button>
+    </div>
+
     <main class="container my-5">
-        <div class="card shadow-sm">
+        <section class="card shadow-sm">
             <div class="card-body p-4">
                 <h2 class="text-success">Bienvenidos</h2>
-                <p>Este sistema permite registrar animales rescatados, consultar casos y apoyar los procesos de adopción.</p>
+
+                <p>
+                    Este sistema permite registrar animales rescatados,
+                    consultar casos y apoyar los procesos de adopción.
+                </p>
 
                 <h3 class="mt-4">Atención y protección animal</h3>
-                <p>En este espacio se organiza la información de los animales rescatados y su estado de atención.</p>
+
+                <p>
+                    En este espacio se organiza la información de los
+                    animales rescatados y su estado de atención.
+                </p>
 
                 <div class="d-flex gap-2 flex-wrap mt-4">
-                    <a href="reportar.html" class="btn btn-success">Reportar animal</a>
-                    <a href="rescates.html" class="btn btn-outline-success">Consultar rescates</a>
+                    <a href="reportar.html" class="btn btn-success">
+                        Reportar animal
+                    </a>
+
+                    <a href="rescates.html" class="btn btn-outline-success">
+                        Consultar rescates
+                    </a>
                 </div>
             </div>
-        </div>
+        </section>
     </main>
 
     <footer>
-        <p class="mb-0">Sistema de Rescate y Adopción Animal - 2026</p>
+        <p class="mb-0">
+            Sistema de Rescate y Adopción Animal - 2026
+        </p>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const boton = document.getElementById("modo");
+
+        boton.addEventListener("click", function () {
+            document.body.classList.toggle("modo-oscuro");
+
+            const oscuro = document.body.classList.contains("modo-oscuro");
+
+            boton.textContent = oscuro
+                ? "Activar modo claro"
+                : "Activar modo oscuro";
+
+            boton.setAttribute("aria-pressed", oscuro);
+        });
+    </script>
+
 </body>
 </html>
