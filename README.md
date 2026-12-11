@@ -36,4 +36,5 @@ Crear componentes visuales reutilizables mediante HTML5 y CSS3, aplicando buenas
 Shanyi Jamileth Zambrano Bravo
 
 ## Actividad
-Actividad #5 - Desarrollo de una Librería de Componentes UI (Design System).
+Actividad #5 - Desarrollo de una Librería de Componentes UI (Design System).## Cómo visualizar el proyecto
+Abrir el archivo index.html en un navegador web para probar los componentes.
