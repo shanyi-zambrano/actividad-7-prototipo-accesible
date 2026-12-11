@@ -1,0 +1,209 @@
+/* =================================
+   DESIGN SYSTEM - RESCATE ANIMAL
+   Actividad #5
+================================= */
+
+/* 1. Variables de colores */
+:root {
+    --color-primary: #6C4AB6;
+    --color-secondary: #9B8AC7;
+    --color-success: #2E8B57;
+    --color-error: #D64545;
+    --color-warning: #F0AD4E;
+
+    --color-text: #333333;
+    --color-background: #F7F5FB;
+    --color-white: #FFFFFF;
+}
+
+/* 2. Configuración general */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    line-height: 1.6;
+    padding: 20px;
+}
+
+h1, h2, h3 {
+    margin-bottom: 15px;
+}
+
+/* 3. Botones reutilizables */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    margin: 5px;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+.btn-secondary {
+    background-color: var(--color-secondary);
+    color: white;
+}
+
+.btn-danger {
+    background-color: var(--color-error);
+    color: white;
+}
+
+.btn:hover {
+    opacity: 0.8;
+    transform: translateY(-2px);
+}
+
+.btn:focus {
+    outline: 3px solid var(--color-warning);
+    outline-offset: 3px;
+}
+
+/* 4. Formularios */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #CCCCCC;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+.form-control:focus {
+    outline: 2px solid var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+/* 5. Tarjetas de animales */
+.animal-card {
+    background-color: var(--color-white);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 15px 0;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+.animal-card h3 {
+    color: var(--color-primary);
+}
+
+/* 6. Insignias y alertas */
+.badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.badge-high {
+    background-color: var(--color-error);
+}
+
+.badge-medium {
+    background-color: var(--color-warning);
+    color: #333333;
+}
+
+.badge-low {
+    background-color: var(--color-success);
+}
+
+.alert {
+    padding: 15px;
+    border-radius: 8px;
+    margin: 10px 0;
+}
+
+.alert-success {
+    background-color: #D9F2E3;
+    color: #205C38;
+}
+
+.alert-error {
+    background-color: #F8D7DA;
+    color: #842029;
+}
+
+.alert-warning {
+    background-color: #FFF3CD;
+    color: #664D03;
+}
+
+/* 7. Diseño adaptable */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    .btn {
+        width: 100%;
+        margin: 5px 0;
+    }
+
+    .animal-card {
+        padding: 15px;
+    }
+}/* 8. Organización de la demostración */
+
+.page-header {
+    background-color: var(--color-primary);
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+.component-section {
+    background-color: var(--color-white);
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.component-section h2 {
+    color: var(--color-primary);
+}
+
+.page-footer {
+    background-color: var(--color-primary);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 25px;
+}
+
+textarea.form-control {
+    resize: vertical;
+}

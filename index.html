@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Design System - Rescate Animal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="page-header">
+        <h1>Design System - Rescate Animal</h1>
+        <p>Biblioteca de componentes reutilizables</p>
+    </header>
+
+    <main class="container">
+
+        <section class="component-section">
+            <h2>1. Botones</h2>
+            <p>Botones con diferentes estilos y estados.</p>
+
+            <button class="btn btn-primary" type="button">
+                Botón principal
+            </button>
+
+            <button class="btn btn-secondary" type="button">
+                Botón secundario
+            </button>
+
+            <button class="btn btn-danger" type="button">
+                Botón de peligro
+            </button>
+        </section>
+
+        <section class="component-section">
+            <h2>2. Formularios</h2>
+            <p>Elementos para registrar información de animales.</p>
+
+            <form>
+                <div class="form-group">
+                    <label for="nombre">Nombre del animal:</label>
+                    <input class="form-control" type="text"
+                           id="nombre" placeholder="Ingrese el nombre">
+                </div>
+
+                <div class="form-group">
+                    <label for="tipo">Tipo de animal:</label>
+                    <select class="form-control" id="tipo">
+                        <option>Seleccione una opción</option>
+                        <option>Perro</option>
+                        <option>Gato</option>
+                        <option>Otro</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="descripcion">Descripción:</label>
+                    <textarea class="form-control" id="descripcion"
+                              rows="3" placeholder="Describa el caso"></textarea>
+                </div>
+
+                <button class="btn btn-primary" type="button">
+                    Registrar animal
+                </button>
+            </form>
+        </section>
+
+        <section class="component-section">
+            <h2>3. Tarjetas de animales</h2>
+            <p>Ejemplos de tarjetas reutilizables.</p>
+
+            <div class="animal-card">
+                <h3>Max</h3>
+                <p><strong>Tipo:</strong> Perro</p>
+                <p><strong>Estado:</strong> En recuperación</p>
+                <button class="btn btn-primary" type="button">
+                    Ver información
+                </button>
+            </div>
+
+            <div class="animal-card">
+                <h3>Luna</h3>
+                <p><strong>Tipo:</strong> Gato</p>
+                <p><strong>Estado:</strong> En adopción</p>
+                <button class="btn btn-secondary" type="button">
+                    Ver información
+                </button>
+            </div>
+        </section>
+
+        <section class="component-section">
+            <h2>4. Insignias de estado</h2>
+            <p>Identificación visual del nivel de atención.</p>
+
+            <p>
+                <span class="badge badge-high">Alta urgencia</span>
+            </p>
+            <p>
+                <span class="badge badge-medium">Urgencia media</span>
+            </p>
+            <p>
+                <span class="badge badge-low">Baja urgencia</span>
+            </p>
+        </section>
+
+        <section class="component-section">
+            <h2>5. Alertas del sistema</h2>
+
+            <div class="alert alert-success">
+                Registro realizado correctamente.
+            </div>
+
+            <div class="alert alert-error">
+                Error: revise los datos ingresados.
+            </div>
+
+            <div class="alert alert-warning">
+                Atención: existe un caso pendiente.
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="page-footer">
+        <p>Design System - Sistema de Rescate y Adopción Animal</p>
+        <p>Actividad #5 - 2026</p>
+    </footer>
+
+</body>
+</html>
