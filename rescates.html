@@ -65,6 +65,32 @@
         .modo-oscuro .table caption {
             color: #ddd;
         }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 25px 12px;
+            }
+
+            header h1 {
+                font-size: 1.6rem;
+            }
+
+            main.container {
+                margin-top: 1.5rem !important;
+            }
+
+            .card-body {
+                padding: 1.25rem !important;
+            }
+
+            .table {
+                min-width: 600px;
+            }
+
+            main .btn {
+                width: 100%;
+            }
+        }
     </style>
 </head>
 
@@ -78,7 +104,7 @@
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark"
      aria-label="Menú principal">
     <div class="container">
-        <a class="navbar-brand" href="index.html">Rescate Animal</a>
+        <a class="navbar-brand" href="dashboard.html">Rescate Animal</a>
 
         <button class="navbar-toggler" type="button"
             data-bs-toggle="collapse" data-bs-target="#menu"
@@ -90,7 +116,7 @@
         <div class="collapse navbar-collapse" id="menu">
             <ul class="navbar-nav ms-auto">
                 <li class="nav-item">
-                    <a class="nav-link" href="index.html">Inicio</a>
+                    <a class="nav-link" href="dashboard.html">Inicio</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="reportar.html">Reportar animal</a>
